@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4S | خدمات المساج المنزلي والفندقي في جدة</title>
+<!-- تحميل خط Cairo من Google Fonts لمظهر عربي عصري وأنيق -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- تحميل Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- تحميل أيقونات Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- إعدادات الألوان والخطوط المخصصة -->
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+cairo: ['Cairo', 'sans-serif'],
+},
+colors: {
+emeraldDeep: '#0a0a0a',
+emeraldSoft: '#1a1a1a',
+goldMuted: '#c8a258',
+goldLight: '#dfc182',
+creamBg: '#f8f7f3',
+creamDark: '#efeadd',
+}
+}
+}
+}
+</script>
+<style>
+body {
+font-family: 'Cairo', sans-serif;
+background-color: #f8f7f3;
+color: #1f2937;
+}
+/* تأثيرات حركة ناعمة */
+.fade-in-up {
+animation: fadeInUp 0.8s ease-out forwards;
+}
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/* تخصيص زر الواتساب العائم */
+.whatsapp-pulse {
+animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+</style>
+</head>
+<body class="bg-creamBg text-gray-800 antialiased overflow-x-hidden">
+
+<!-- 1. شريط التنقل العلوي الثابت (Navbar) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-emeraldDeep/95 backdrop-blur-md text-white shadow-lg border-b border-goldMuted/30">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- الشعار -->
+<a href="#home" class="flex items-center gap-3 group">
+<div class="w-11 h-11 rounded-full overflow-hidden border-2 border-goldMuted shadow-md group-hover:scale-105 transition bg-emeraldSoft shrink-0">
+<img src="aa8dd2ef-b24b-4e10-9d4c-00ad9109ed00.jpg"
+     alt="شعار مركز 4S فورسيزون للمساج"
+     onerror="this.src='https://placehold.co/120x120/0b2e26/dfc182?text=4S'"
+     class="w-full h-full object-cover">
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-lg tracking-wide text-goldLight leading-tight">مركز 4S</span>
+<span class="text-[11px] text-gray-300">مساج منزلي وفندقي • جدة</span>
+</div>
+</a>
+
+<!-- روابط القائمة (سطح المكتب) -->
+<nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+<a href="#home" class="hover:text-goldLight transition">الرئيسية</a>
+<a href="#services" class="hover:text-goldLight transition">رحلتك مع 4S</a>
+<a href="#gallery" class="hover:text-goldLight transition">المعرض</a>
+<a href="#features" class="hover:text-goldLight transition">المميزات</a>
+<a href="#policies" class="hover:text-goldLight transition">شروط الفنادق</a>
+<a href="#steps" class="hover:text-goldLight transition">خطوات الحجز</a>
+<a href="#reviews" class="hover:text-goldLight transition">آراء العملاء</a>
+<a href="#faq" class="hover:text-goldLight transition">الأسئلة الشائعة</a>
+</nav>
+
+<!-- زر احجز الآن + زر القائمة للجوال -->
+<div class="flex items-center gap-2.5">
+<button type="button"
+        data-open-inquiry
+        class="hidden xl:inline-flex items-center gap-2 bg-emeraldSoft hover:bg-emeraldSoft/80 border border-goldMuted/40 text-goldLight font-semibold px-4 py-2.5 rounded-xl transition text-sm">
+<i class="fas fa-envelope"></i>
+<span>مراسلة بريدية</span>
+</button>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="hidden sm:inline-flex items-center gap-2 bg-goldMuted hover:bg-goldLight text-emeraldDeep font-bold px-5 py-2.5 rounded-xl transition shadow-md text-sm">
+<i class="fab fa-whatsapp text-lg"></i>
+<span>احجز الآن</span>
+</a>
+<button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2.5 rounded-xl bg-emeraldSoft text-goldLight hover:bg-goldMuted hover:text-emeraldDeep transition">
+<i class="fas fa-bars text-xl"></i>
+</button>
+</div>
+</div>
+</div>
+
+<!-- القائمة المنسدلة للجوال -->
+<div id="mobile-menu" class="hidden lg:hidden bg-emeraldDeep border-t border-goldMuted/20 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+<a href="#home" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">الرئيسية</a>
+<a href="#services" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">رحلتك مع 4S</a>
+<a href="#gallery" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">المعرض البصري</a>
+<a href="#features" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">المميزات والخصوصية</a>
+<a href="#policies" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">شروط الفنادق والسياسات</a>
+<a href="#steps" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">خطوات الحجز</a>
+<a href="#reviews" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">آراء العملاء</a>
+<a href="#faq" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-emeraldSoft text-gray-100">الأسئلة الشائعة</a>
+
+<!-- روابط تواصل سريعة في قائمة الجوال -->
+<div class="pt-3 mt-2 border-t border-goldMuted/20 space-y-2">
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="flex items-center justify-center gap-2 bg-goldMuted text-emeraldDeep font-bold py-3 rounded-xl">
+<i class="fab fa-whatsapp text-xl"></i>
+<span>احجز الآن عبر واتساب</span>
+</a>
+<a href="tel:+966573302257"
+class="flex items-center justify-center gap-2 bg-emeraldSoft text-goldLight font-semibold py-2.5 rounded-xl border border-goldMuted/30 text-sm">
+<i class="fas fa-phone-alt"></i>
+<span dir="ltr">+966 57 330 2257</span>
+</a>
+<div class="grid grid-cols-2 gap-2">
+<button type="button"
+        data-open-inquiry
+        class="flex items-center justify-center gap-2 bg-emeraldSoft text-goldLight font-semibold py-2.5 rounded-xl border border-goldMuted/30 text-xs">
+<i class="fas fa-paper-plane"></i>
+<span>نموذج البريد</span>
+</button>
+<a href="mailto:fwrsyzwn800@gmail.com"
+class="flex items-center justify-center gap-2 bg-emeraldSoft/70 text-gray-200 font-medium py-2.5 rounded-xl border border-white/10 text-xs">
+<i class="fas fa-envelope text-goldLight"></i>
+<span>mailto مباشر</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+
+<!-- 2. قسم الرئيسية (Hero Section) -->
+<section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-32 bg-emeraldDeep text-white overflow-hidden">
+<!-- خلفية جمالية بتدرجات هادئة -->
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(#c8a258_1px,transparent_1px)] [background-size:24px_24px]"></div>
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-goldMuted/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emeraldSoft/60 rounded-full blur-3xl"></div>
+
+<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-7 text-center lg:text-right">
+<div class="inline-flex items-center gap-2 bg-emeraldSoft/80 border border-goldMuted/40 text-goldLight px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-6 fade-in-up">
+<i class="fas fa-spa"></i>
+<span>خدمة زيارات منزلية وفندقية راقية داخل مدينة جدة</span>
+</div>
+
+<h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 fade-in-up">
+مرحباً بك مع <span class="text-goldLight">4S</span>
+<br>
+<span class="text-2xl sm:text-4xl lg:text-5xl font-bold text-gray-100 mt-2 block">رحلتك للاسترخاء في جدة</span>
+</h1>
+
+<p class="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg text-gray-300 leading-relaxed mb-10 fade-in-up">
+نقدم خدمات مساج منزلية وفندقية بأعلى معايير الخصوصية والاحترافية. نصل إليك أينما كنت في جدة بكامل الأدوات المعقمة والمستلزمات ذات الاستخدام الواحد.
+</p>
+
+<div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 fade-in-up">
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-goldMuted hover:bg-goldLight text-emeraldDeep font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-1">
+<i class="fab fa-whatsapp text-2xl"></i>
+<span>ابدأ رحلتك عبر واتساب</span>
+</a>
+<button type="button"
+        data-open-inquiry
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emeraldSoft hover:bg-emeraldSoft/80 border border-goldMuted/40 text-goldLight font-semibold text-base px-6 py-4 rounded-2xl transition">
+<i class="fas fa-envelope"></i>
+<span>استفسار عبر البريد</span>
+</button>
+<a href="#services"
+class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-emeraldSoft/60 border border-white/20 text-white font-semibold text-base px-6 py-4 rounded-2xl transition">
+<span>استكشف جلساتنا</span>
+<i class="fas fa-arrow-down text-goldLight"></i>
+</a>
+</div>
+</div>
+
+<!-- شارة اللوجو الدائري في الرئيسية -->
+<div class="lg:col-span-5 flex justify-center fade-in-up">
+<button type="button"
+        data-lightbox="aa8dd2ef-b24b-4e10-9d4c-00ad9109ed00.jpg"
+        data-caption="شعار مركز 4S فورسيزون للمساج والعناية المنزلية - جدة"
+        class="group relative w-64 h-64 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-br from-goldLight via-goldMuted to-emeraldSoft shadow-2xl border border-goldMuted/50 focus:outline-none">
+<img src="aa8dd2ef-b24b-4e10-9d4c-00ad9109ed00.jpg"
+     alt="شعار مركز 4S فورسيزون للمساج والعناية المنزلية"
+     onerror="this.src='https://placehold.co/400x400/0b2e26/dfc182?text=4S'"
+     class="w-full h-full object-cover rounded-full group-hover:scale-105 transition duration-500">
+<span class="sr-only">معاينة شعار مركز 4S</span>
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-emeraldDeep/90 border border-goldMuted/50 text-goldLight text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+<i class="fas fa-expand-alt"></i>
+<span>معاينة الشعار</span>
+</div>
+</button>
+</div>
+</div>
+
+<!-- شريط إحصائيات مختصر للثقة -->
+<div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+<div class="bg-emeraldSoft/50 border border-goldMuted/20 rounded-2xl p-4 text-center">
+<div class="text-goldLight font-bold text-lg">100%</div>
+<div class="text-xs text-gray-300 mt-1">خصوصية وسرية تامة</div>
+</div>
+<div class="bg-emeraldSoft/50 border border-goldMuted/20 rounded-2xl p-4 text-center">
+<div class="text-goldLight font-bold text-lg">شامل</div>
+<div class="text-xs text-gray-300 mt-1">التوصيل والمشوار والأدوات</div>
+</div>
+<div class="bg-emeraldSoft/50 border border-goldMuted/20 rounded-2xl p-4 text-center">
+<div class="text-goldLight font-bold text-lg">جديد ومعقم</div>
+<div class="text-xs text-gray-300 mt-1">شورط ومنشفة استخدام مرة</div>
+</div>
+<div class="bg-emeraldSoft/50 border border-goldMuted/20 rounded-2xl p-4 text-center">
+<div class="text-goldLight font-bold text-lg">دفع كاش</div>
+<div class="text-xs text-gray-300 mt-1">عند الوصول للمندوب فقط</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. قسم الخدمات "رحلتك مع 4S" -->
+<section id="services" class="py-20 bg-creamBg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-goldMuted font-bold text-sm tracking-wider">خدماتنا المميزة</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep mt-2">رحلتك مع 4S</h2>
+<div class="w-20 h-1 bg-goldMuted mx-auto mt-4 rounded-full"></div>
+<p class="text-gray-600 mt-4 text-sm sm:text-base">
+اختر نوع الجلسة المناسبة لك واستمتع بساعة كاملة من الراحة والاحترافية في منزلك أو غرفتك الفندقية بجدة.
+</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- البطاقة 1: أخصائية مصرية -->
+<div class="bg-white rounded-3xl shadow-md hover:shadow-xl transition border border-creamDark overflow-hidden flex flex-col">
+<div class="relative h-48 bg-emeraldDeep overflow-hidden">
+<img src="Gemini_Generated_Image_817625d0071906d3.jpeg"
+     alt="أخصائية مساج منزلية وفندقية - 4S"
+     onerror="this.src='https://placehold.co/600x400/0b2e26/dfc182?text=4S+Specialists'"
+     class="w-full h-full object-cover object-top">
+<div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep via-emeraldDeep/40 to-transparent"></div>
+<div class="relative z-10 h-full p-5 flex flex-col justify-end text-white">
+<span class="inline-block w-fit bg-goldMuted/25 backdrop-blur-sm border border-goldMuted/40 text-goldLight text-xs font-bold px-3 py-1 rounded-full mb-2">
+<i class="far fa-clock ml-1"></i> ساعة مساج كاملة
+</span>
+<h3 class="text-xl font-bold">جلسة مساج (أخصائية مصرية)</h3>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<p class="text-gray-600 text-sm leading-relaxed mb-5">
+تجربة استرخاء متكاملة تركز على تهدئة الأعصاب، تخفيف التوتر اليومي، وإزالة الإجهاد العضلي بأسلوب ناعم ومتوازن.
+</p>
+<ul class="space-y-3 text-sm text-gray-700 mb-6">
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تخفيف التوتر وتحسين جودة النوم</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تنشيط الدورة الدموية بزيوت عطرية</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>شامل التوصيل والأدوات والمناشف</span></li>
+</ul>
+</div>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldSoft text-white font-bold py-3.5 rounded-xl transition">
+<i class="fab fa-whatsapp text-goldLight text-lg"></i>
+<span>احجز هذه الجلسة عبر واتساب</span>
+</a>
+</div>
+</div>
+
+<!-- البطاقة 2: أخصائية سورية -->
+<div class="bg-white rounded-3xl shadow-md hover:shadow-xl transition border border-creamDark overflow-hidden flex flex-col">
+<div class="relative h-48 bg-emeraldDeep overflow-hidden">
+<img src="Gemini_Generated_Image_817625d0071906d3.jpeg"
+     alt="أخصائية مساج سورية - زيارات منزلية وفندقية"
+     onerror="this.src='https://placehold.co/600x400/0b2e26/dfc182?text=4S+Specialists'"
+     class="w-full h-full object-cover object-top">
+<div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep via-emeraldDeep/40 to-transparent"></div>
+<div class="relative z-10 h-full p-5 flex flex-col justify-end text-white">
+<span class="inline-block w-fit bg-goldMuted/25 backdrop-blur-sm border border-goldMuted/40 text-goldLight text-xs font-bold px-3 py-1 rounded-full mb-2">
+<i class="far fa-clock ml-1"></i> ساعة مساج كاملة
+</span>
+<h3 class="text-xl font-bold">جلسة مساج (أخصائية سورية)</h3>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<p class="text-gray-600 text-sm leading-relaxed mb-5">
+جلسة مثالية لتجديد النشاط والحيوية وإرخاء العضلات المشدودة، مع عناية دقيقة بمناطق التعب في الكتفين وأسفل الظهر.
+</p>
+<ul class="space-y-3 text-sm text-gray-700 mb-6">
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تجديد النشاط وإزالة الخمول الجسدي</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>إرخاء العضلات المشدودة بلطف</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>شامل التوصيل والأدوات والمناشف</span></li>
+</ul>
+</div>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldSoft text-white font-bold py-3.5 rounded-xl transition">
+<i class="fab fa-whatsapp text-goldLight text-lg"></i>
+<span>احجز هذه الجلسة عبر واتساب</span>
+</a>
+</div>
+</div>
+
+<!-- البطاقة 3: المساج العلاجي (الأكثر تميزاً) -->
+<div class="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition border-2 border-goldMuted overflow-hidden flex flex-col relative">
+<div class="absolute top-3 left-3 z-20 bg-goldMuted text-emeraldDeep text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+الأكثر طلباً طبياً
+</div>
+<div class="relative h-48 bg-emeraldDeep overflow-hidden">
+<img src="Gemini_Generated_Image_661689406eccf80c.jpeg"
+     alt="جلسة المساج العلاجي والاسترخاء - 4S"
+     onerror="this.src='https://placehold.co/600x400/0b2e26/dfc182?text=4S+Therapy'"
+     class="w-full h-full object-cover object-center">
+<div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep via-emeraldDeep/50 to-transparent"></div>
+<div class="relative z-10 h-full p-5 flex flex-col justify-end text-white">
+<span class="inline-block w-fit bg-goldMuted text-emeraldDeep text-xs font-bold px-3 py-1 rounded-full mb-2">
+<i class="far fa-clock ml-1"></i> ساعة مساج علاجي متخصص
+</span>
+<h3 class="text-xl font-bold">المساج العلاجي</h3>
+<p class="text-goldLight text-xs font-semibold">بإشراف دكتورة علاج طبيعي</p>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<p class="text-gray-600 text-sm leading-relaxed mb-5">
+جلسة طبية متخصصة تستهدف علاج آلام الظهر والرقبة وتيبس العضلات والإصابات العضلية الناتجة عن الإجهاد أو الرياضة.
+</p>
+<ul class="space-y-3 text-sm text-gray-700 mb-6">
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تخفيف آلام الظهر والرقبة والكتفين</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>علاج الإصابات والشد العضلي المزمن</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>شامل التوصيل والأدوات والمناشف</span></li>
+</ul>
+</div>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full inline-flex items-center justify-center gap-2 bg-goldMuted hover:bg-goldLight text-emeraldDeep font-bold py-3.5 rounded-xl transition shadow-md">
+<i class="fab fa-whatsapp text-lg"></i>
+<span>احجز هذه الجلسة عبر واتساب</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3.5 قسم المعرض البصري للصور المرفقة -->
+<section id="gallery" class="py-20 bg-emeraldDeep text-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-goldLight font-bold text-sm">هوية 4S البصرية</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">معرض الجلسات والهوية</h2>
+<div class="w-20 h-1 bg-goldMuted mx-auto mt-4 rounded-full"></div>
+<p class="text-gray-300 mt-4 text-sm sm:text-base">
+اضغط على أي صورة لعرضها بحجم كامل مع الحفاظ على التناسق والخصوصية.
+</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<button type="button"
+        data-lightbox="aa8dd2ef-b24b-4e10-9d4c-00ad9109ed00.jpg"
+        data-caption="شعار مركز 4S فورسيزون للمساج والعناية المنزلية"
+        class="group relative aspect-[4/5] rounded-3xl overflow-hidden border border-goldMuted/40 bg-emeraldSoft shadow-xl text-right focus:outline-none">
+<img src="aa8dd2ef-b24b-4e10-9d4c-00ad9109ed00.jpg"
+     alt="شعار مركز 4S"
+     onerror="this.src='https://placehold.co/600x750/0b2e26/dfc182?text=4S+Logo'"
+     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+<div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+<div class="text-goldLight font-bold text-base">الشعار الرسمي لمركز 4S</div>
+<div class="text-xs text-gray-300 mt-1">معاينة كاملة</div>
+</div>
+</button>
+
+<button type="button"
+        data-lightbox="Gemini_Generated_Image_661689406eccf80c.jpeg"
+        data-caption="جلسات المساج العلاجي والاسترخاء - 4S"
+        class="group relative aspect-[4/5] rounded-3xl overflow-hidden border border-goldMuted/40 bg-emeraldSoft shadow-xl text-right focus:outline-none">
+<img src="Gemini_Generated_Image_661689406eccf80c.jpeg"
+     alt="جلسات المساج العلاجي والاسترخاء"
+     onerror="this.src='https://placehold.co/600x750/0b2e26/dfc182?text=4S+Therapy'"
+     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+<div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+<div class="text-goldLight font-bold text-base">أجواء الجلسات والعلاج</div>
+<div class="text-xs text-gray-300 mt-1">معاينة كاملة</div>
+</div>
+</button>
+
+<button type="button"
+        data-lightbox="Gemini_Generated_Image_817625d0071906d3.jpeg"
+        data-caption="فريق الأخصائيات - زيارات منزلية وفندقية في جدة"
+        class="group relative aspect-[4/5] rounded-3xl overflow-hidden border border-goldMuted/40 bg-emeraldSoft shadow-xl text-right focus:outline-none">
+<img src="Gemini_Generated_Image_817625d0071906d3.jpeg"
+     alt="فريق الأخصائيات في مركز 4S"
+     onerror="this.src='https://placehold.co/600x750/0b2e26/dfc182?text=4S+Team'"
+     class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+<div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+<div class="text-goldLight font-bold text-base">فريق الأخصائيات</div>
+<div class="text-xs text-gray-300 mt-1">معاينة كاملة</div>
+</div>
+</button>
+</div>
+</div>
+</section>
+
+<!-- 3. قسم الخدمات "رحلتك مع 4S" -->
+<section id="services" class="py-20 bg-creamBg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-goldMuted font-bold text-sm tracking-wider">خدماتنا المميزة</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep mt-2">رحلتك مع 4S</h2>
+<div class="w-20 h-1 bg-goldMuted mx-auto mt-4 rounded-full"></div>
+<p class="text-gray-600 mt-4 text-sm sm:text-base">
+اختر نوع الجلسة المناسبة لك واستمتع بساعة كاملة من الراحة والاحترافية في منزلك أو غرفتك الفندقية بجدة.
+</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- البطاقة 1: أخصائية مصرية -->
+<div class="bg-white rounded-3xl shadow-md hover:shadow-xl transition border border-creamDark overflow-hidden flex flex-col">
+<div class="bg-emeraldDeep p-6 text-white relative">
+<span class="inline-block bg-goldMuted/20 text-goldLight text-xs font-bold px-3 py-1 rounded-full mb-3">
+<i class="far fa-clock ml-1"></i> ساعة مساج كاملة
+</span>
+<h3 class="text-2xl font-bold">جلسة مساج (أخصائية مصرية)</h3>
+<i class="fas fa-spa text-5xl text-goldMuted/20 absolute left-4 bottom-4"></i>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<p class="text-gray-600 text-sm leading-relaxed mb-5">
+تجربة استرخاء متكاملة تركز على تهدئة الأعصاب، تخفيف التوتر اليومي، وإزالة الإجهاد العضلي بأسلوب ناعم ومتوازن.
+</p>
+<ul class="space-y-3 text-sm text-gray-700 mb-6">
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تخفيف التوتر وتحسين جودة النوم</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تنشيط الدورة الدموية بزيوت عطرية</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>شامل التوصيل والأدوات والمناشف</span></li>
+</ul>
+</div>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldSoft text-white font-bold py-3.5 rounded-xl transition">
+<i class="fab fa-whatsapp text-goldLight text-lg"></i>
+<span>احجز هذه الجلسة عبر واتساب</span>
+</a>
+</div>
+</div>
+
+<!-- البطاقة 2: أخصائية سورية -->
+<div class="bg-white rounded-3xl shadow-md hover:shadow-xl transition border border-creamDark overflow-hidden flex flex-col">
+<div class="bg-emeraldDeep p-6 text-white relative">
+<span class="inline-block bg-goldMuted/20 text-goldLight text-xs font-bold px-3 py-1 rounded-full mb-3">
+<i class="far fa-clock ml-1"></i> ساعة مساج كاملة
+</span>
+<h3 class="text-2xl font-bold">جلسة مساج (أخصائية سورية)</h3>
+<i class="fas fa-leaf text-5xl text-goldMuted/20 absolute left-4 bottom-4"></i>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<p class="text-gray-600 text-sm leading-relaxed mb-5">
+جلسة مثالية لتجديد النشاط والحيوية وإرخاء العضلات المشدودة، مع عناية دقيقة بمناطق التعب في الكتفين وأسفل الظهر.
+</p>
+<ul class="space-y-3 text-sm text-gray-700 mb-6">
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تجديد النشاط وإزالة الخمول الجسدي</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>إرخاء العضلات المشدودة بلطف</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>شامل التوصيل والأدوات والمناشف</span></li>
+</ul>
+</div>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldSoft text-white font-bold py-3.5 rounded-xl transition">
+<i class="fab fa-whatsapp text-goldLight text-lg"></i>
+<span>احجز هذه الجلسة عبر واتساب</span>
+</a>
+</div>
+</div>
+
+<!-- البطاقة 3: المساج العلاجي (الأكثر تميزاً) -->
+<div class="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition border-2 border-goldMuted overflow-hidden flex flex-col relative">
+<div class="absolute top-3 left-3 z-10 bg-goldMuted text-emeraldDeep text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+الأكثر طلباً طبياً
+</div>
+<div class="bg-gradient-to-br from-emeraldDeep to-emeraldSoft p-6 text-white relative">
+<span class="inline-block bg-goldMuted text-emeraldDeep text-xs font-bold px-3 py-1 rounded-full mb-3">
+<i class="far fa-clock ml-1"></i> ساعة مساج علاجي متخصص
+</span>
+<h3 class="text-2xl font-bold">المساج العلاجي</h3>
+<p class="text-goldLight text-xs font-semibold mt-1">بإشراف دكتورة علاج طبيعي</p>
+<i class="fas fa-user-md text-5xl text-goldMuted/20 absolute left-4 bottom-4"></i>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<p class="text-gray-600 text-sm leading-relaxed mb-5">
+جلسة طبية متخصصة تستهدف علاج آلام الظهر والرقبة وتيبس العضلات والإصابات العضلية الناتجة عن الإجهاد أو الرياضة.
+</p>
+<ul class="space-y-3 text-sm text-gray-700 mb-6">
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>تخفيف آلام الظهر والرقبة والكتفين</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>علاج الإصابات والشد العضلي المزمن</span></li>
+<li class="flex items-center gap-2"><i class="fas fa-check-circle text-goldMuted"></i><span>شامل التوصيل والأدوات والمناشف</span></li>
+</ul>
+</div>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full inline-flex items-center justify-center gap-2 bg-goldMuted hover:bg-goldLight text-emeraldDeep font-bold py-3.5 rounded-xl transition shadow-md">
+<i class="fab fa-whatsapp text-lg"></i>
+<span>احجز هذه الجلسة عبر واتساب</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. قسم المميزات (لماذا 4S؟) -->
+<section id="features" class="py-20 bg-white border-y border-creamDark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-goldMuted font-bold text-sm">راحتك أولويتنا</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep mt-2">لماذا تختار 4S؟</h2>
+<div class="w-20 h-1 bg-goldMuted mx-auto mt-4 rounded-full"></div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- ميزة 1 -->
+<div class="bg-creamBg p-7 rounded-3xl text-center border border-creamDark hover:border-goldMuted transition group">
+<div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition shadow-md">
+<i class="fas fa-car-side"></i>
+</div>
+<h3 class="text-lg font-bold text-emeraldDeep mb-2">شامل التوصيل والمشوار</h3>
+<p class="text-sm text-gray-600 leading-relaxed">
+لا داعي لأي رسوم إضافية للمواصلات، المندوب يصل بالأخصائية إلى موقعك في جدة.
+</p>
+</div>
+
+<!-- ميزة 2 -->
+<div class="bg-creamBg p-7 rounded-3xl text-center border border-creamDark hover:border-goldMuted transition group">
+<div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition shadow-md">
+<i class="fas fa-briefcase-medical"></i>
+</div>
+<h3 class="text-lg font-bold text-emeraldDeep mb-2">شامل الأدوات الكاملة</h3>
+<p class="text-sm text-gray-600 leading-relaxed">
+نحضر معنا جميع الأدوات والزيوت المخصصة للجلسة لضمان تجربة احترافية متكاملة.
+</p>
+</div>
+
+<!-- ميزة 3 -->
+<div class="bg-creamBg p-7 rounded-3xl text-center border border-creamDark hover:border-goldMuted transition group">
+<div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition shadow-md">
+<i class="fas fa-pump-soap"></i>
+</div>
+<h3 class="text-lg font-bold text-emeraldDeep mb-2">استخدام مرة واحدة</h3>
+<p class="text-sm text-gray-600 leading-relaxed">
+الشورط والمنشفة معقمة وجديدة وتُستخدم لمرة واحدة فقط حفاظاً على أعلى معايير النظافة.
+</p>
+</div>
+
+<!-- ميزة 4 -->
+<div class="bg-creamBg p-7 rounded-3xl text-center border border-creamDark hover:border-goldMuted transition group">
+<div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition shadow-md">
+<i class="fas fa-money-bill-wave"></i>
+</div>
+<h3 class="text-lg font-bold text-emeraldDeep mb-2">الدفع كاش عند الوصول</h3>
+<p class="text-sm text-gray-600 leading-relaxed">
+لا نطلب أي تحويلات مسبقة؛ يتم تسليم المبلغ كاش للمندوب عند الوصول بكل شفافية.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. قسم زيارات الفنادق والسياسات المهمة -->
+<section id="policies" class="py-20 bg-creamBg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-goldMuted font-bold text-sm">الوضوح والشفافية</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep mt-2">زيارات الفنادق والسياسات المهمة</h2>
+<div class="w-20 h-1 bg-goldMuted mx-auto mt-4 rounded-full"></div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- الجزء الأول: شروط الزيارات الفندقية -->
+<div class="bg-white rounded-3xl p-8 shadow-md border-t-4 border-emeraldDeep">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center text-xl">
+<i class="fas fa-hotel"></i>
+</div>
+<h3 class="text-2xl font-bold text-emeraldDeep">شروط الزيارات الفندقية</h3>
+</div>
+<ul class="space-y-4 text-gray-700 text-sm sm:text-base">
+<li class="flex items-start gap-3">
+<i class="fas fa-check text-goldMuted mt-1.5"></i>
+<span>التأكد من إدارة الفندق هل يسمح بدخول خدمة المساج الخارجي؟</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fas fa-check text-goldMuted mt-1.5"></i>
+<span>التأكد مما إذا كان الفندق يأخذ عمولة دخول <strong>(العمولة يتحملها العميل)</strong>.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fas fa-check text-goldMuted mt-1.5"></i>
+<span>إرسال موقع الفندق بدقة من داخل تطبيق الواتساب.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fas fa-check text-goldMuted mt-1.5"></i>
+<span>إرسال رقم الدور ورقم الغرفة لتسهيل الوصول المباشر.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fas fa-check text-goldMuted mt-1.5"></i>
+<span>تسليم المندوب المبلغ <strong>كاش</strong> عند الوصول قبل بدء الجلسة.</span>
+</li>
+</ul>
+</div>
+
+<!-- الجزء الثاني: ملاحظات وسياسات مهمة -->
+<div class="bg-emeraldDeep text-white rounded-3xl p-8 shadow-md border-t-4 border-goldMuted">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-xl bg-goldMuted text-emeraldDeep flex items-center justify-center text-xl">
+<i class="fas fa-shield-alt"></i>
+</div>
+<h3 class="text-2xl font-bold text-goldLight">ملاحظات وسياسات مهمة</h3>
+</div>
+<ul class="space-y-4 text-gray-200 text-sm sm:text-base">
+<li class="flex items-start gap-3">
+<i class="fas fa-exclamation-circle text-goldLight mt-1.5"></i>
+<span>لا يوجد لدينا مقر أو فندق خاص؛ <strong>نحن زيارات منزلية وفندقية فقط</strong>.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fas fa-exclamation-circle text-goldLight mt-1.5"></i>
+<span>لا يوجد صور للمختصات حفاظاً على الخصوصية واحتراماً لسياسة المركز.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fas fa-exclamation-circle text-goldLight mt-1.5"></i>
+<span>لا يوجد أي خدمات أخرى غير خدمات المساج الموضحة في الموقع.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fas fa-exclamation-circle text-goldLight mt-1.5"></i>
+<span>لا يوجد تحويل بنكي مطلقاً؛ <strong>الدفع كاش فقط</strong> للمندوب عند الوصول.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6. قسم الخطوة الأخيرة (خط زمني Timeline) -->
+<section id="steps" class="py-20 bg-white border-y border-creamDark">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-goldMuted font-bold text-sm">كيف تتم الرحلة؟</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep mt-2">الخطوة الأخيرة: تنظيم ومتابعة دقيقة</h2>
+<div class="w-20 h-1 bg-goldMuted mx-auto mt-4 rounded-full"></div>
+</div>
+
+<div class="relative">
+<!-- الخط العمودي في المنتصف للشاشات الكبيرة -->
+<div class="hidden md:block absolute right-1/2 translate-x-1/2 top-0 bottom-0 w-1 bg-creamDark"></div>
+
+<div class="space-y-8">
+<!-- خطوة 1 -->
+<div class="relative flex flex-col md:flex-row items-center md:justify-between">
+<div class="md:w-5/12 md:text-left bg-creamBg p-5 rounded-2xl border border-creamDark w-full">
+<span class="text-goldMuted font-bold text-xs">الخطوة 1</span>
+<h3 class="text-lg font-bold text-emeraldDeep mt-1">نؤكد معك الموعد والموقع</h3>
+<p class="text-sm text-gray-600 mt-1">نتحقق من الوقت المناسب لك وموقعك في جدة عبر واتساب.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight font-bold flex items-center justify-center z-10 my-3 md:my-0 shadow-md border-4 border-white">1</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+
+<!-- خطوة 2 -->
+<div class="relative flex flex-col md:flex-row-reverse items-center md:justify-between">
+<div class="md:w-5/12 md:text-right bg-creamBg p-5 rounded-2xl border border-creamDark w-full">
+<span class="text-goldMuted font-bold text-xs">الخطوة 2</span>
+<h3 class="text-lg font-bold text-emeraldDeep mt-1">نشيك مع الأخصائية</h3>
+<p class="text-sm text-gray-600 mt-1">نؤكد جاهزية الأخصائية المختارة وتجهيز كامل الأدوات المعقمة.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight font-bold flex items-center justify-center z-10 my-3 md:my-0 shadow-md border-4 border-white">2</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+
+<!-- خطوة 3 -->
+<div class="relative flex flex-col md:flex-row items-center md:justify-between">
+<div class="md:w-5/12 md:text-left bg-creamBg p-5 rounded-2xl border border-creamDark w-full">
+<span class="text-goldMuted font-bold text-xs">الخطوة 3</span>
+<h3 class="text-lg font-bold text-emeraldDeep mt-1">نرتب مع السواق (مندوب الرحلة)</h3>
+<p class="text-sm text-gray-600 mt-1">توجيه المندوب بالموعد والموقع لضمان الوصول في الوقت المحدد.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight font-bold flex items-center justify-center z-10 my-3 md:my-0 shadow-md border-4 border-white">3</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+
+<!-- خطوة 4 -->
+<div class="relative flex flex-col md:flex-row-reverse items-center md:justify-between">
+<div class="md:w-5/12 md:text-right bg-creamBg p-5 rounded-2xl border border-creamDark w-full">
+<span class="text-goldMuted font-bold text-xs">الخطوة 4</span>
+<h3 class="text-lg font-bold text-emeraldDeep mt-1">نتابع معهم حتى الوصول لك</h3>
+<p class="text-sm text-gray-600 mt-1">نبقى على تواصل معك ومع المندوب خطوة بخطوة حتى الوصول.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight font-bold flex items-center justify-center z-10 my-3 md:my-0 shadow-md border-4 border-white">4</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+
+<!-- خطوة 5 -->
+<div class="relative flex flex-col md:flex-row items-center md:justify-between">
+<div class="md:w-5/12 md:text-left bg-creamBg p-5 rounded-2xl border border-creamDark w-full">
+<span class="text-goldMuted font-bold text-xs">الخطوة 5</span>
+<h3 class="text-lg font-bold text-emeraldDeep mt-1">نتابع تسليم المبلغ للمندوب</h3>
+<p class="text-sm text-gray-600 mt-1">يتم تسليم المبلغ كاش للمندوب عند الوصول بكل يسر وسهولة.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight font-bold flex items-center justify-center z-10 my-3 md:my-0 shadow-md border-4 border-white">5</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+
+<!-- خطوة 6 -->
+<div class="relative flex flex-col md:flex-row-reverse items-center md:justify-between">
+<div class="md:w-5/12 md:text-right bg-emeraldDeep text-white p-5 rounded-2xl border border-goldMuted w-full shadow-lg">
+<span class="text-goldLight font-bold text-xs">الخطوة 6</span>
+<h3 class="text-lg font-bold text-goldLight mt-1">نتابع حتى انتهاء الجلسة</h3>
+<p class="text-sm text-gray-200 mt-1">نحرص على رضاك التام ونتابع رحلتك حتى انتهاء الجلسة ومغادرة الأخصائية.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-goldMuted text-emeraldDeep font-bold flex items-center justify-center z-10 my-3 md:my-0 shadow-md border-4 border-white">6</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7. قسم آراء العملاء والأسئلة الشائعة -->
+<section id="reviews" class="py-20 bg-creamBg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- آراء العملاء -->
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-goldMuted font-bold text-sm">تجارب حقيقية</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep mt-2">ماذا يقول عملاؤنا في جدة؟</h2>
+<div class="w-20 h-1 bg-goldMuted mx-auto mt-4 rounded-full"></div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+<!-- رأي 1 -->
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-creamDark">
+<div class="text-goldMuted text-sm mb-3">
+<i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+</div>
+<p class="text-gray-600 text-sm leading-relaxed mb-4">
+"تجربة ممتازة جداً ومريحة، التزام تام بالموعد والنظافة. الأهم إن المناشف والشورط جديدة ومغلفة، والأخصائية المصرية قمة في الاحترافية."
+</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight flex items-center justify-center font-bold">م</div>
+<div>
+<div class="font-bold text-emeraldDeep text-sm">محمد العتيبي</div>
+<div class="text-xs text-gray-400">حي الشاطئ - جدة</div>
+</div>
+</div>
+</div>
+
+<!-- رأي 2 -->
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-creamDark">
+<div class="text-goldMuted text-sm mb-3">
+<i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+</div>
+<p class="text-gray-600 text-sm leading-relaxed mb-4">
+"طلبت جلسة المساج العلاجي بسبب ألم أسفل الظهر، ما شاء الله دكتورة العلاج الطبيعي فاهمة شغلها صح وحسيت بفرق كبير من أول جلسة."
+</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight flex items-center justify-center font-bold">ف</div>
+<div>
+<div class="font-bold text-emeraldDeep text-sm">فهد الشهري</div>
+<div class="text-xs text-gray-400">حي الروضة - جدة</div>
+</div>
+</div>
+</div>
+
+<!-- رأي 3 -->
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-creamDark">
+<div class="text-goldMuted text-sm mb-3">
+<i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+</div>
+<p class="text-gray-600 text-sm leading-relaxed mb-4">
+"خدمة راقية جداً في الفندق، متابعتهم من لحظة الحجز حتى وصول المندوب تعطيك ثقة عالية. الدفع كاش عند الوصول ريحني كثير."
+</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight flex items-center justify-center font-bold">س</div>
+<div>
+<div class="font-bold text-emeraldDeep text-sm">سلطان القحطاني</div>
+<div class="text-xs text-gray-400">حي الحمراء - جدة</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- الأسئلة الشائعة (Accordion) -->
+<div id="faq" class="max-w-3xl mx-auto">
+<div class="text-center mb-10">
+<span class="text-goldMuted font-bold text-sm">إجابات سريعة</span>
+<h2 class="text-3xl font-extrabold text-emeraldDeep mt-2">الأسئلة الشائعة</h2>
+</div>
+
+<div class="space-y-4">
+<!-- سؤال 1 -->
+<div class="faq-item bg-white rounded-2xl border border-creamDark overflow-hidden">
+<button class="faq-btn w-full flex justify-between items-center p-5 text-right font-bold text-emeraldDeep hover:bg-creamBg/50 transition">
+<span>هل يوجد لديكم مقر أو مركز لاستقبال العملاء؟</span>
+<i class="fas fa-chevron-down text-goldMuted transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+لا، نحن في 4S نقدم خدمة الزيارات المنزلية والفندقية فقط داخل مدينة جدة، ونصل إليك أينما كنت.
+</div>
+</div>
+
+<!-- سؤال 2 -->
+<div class="faq-item bg-white rounded-2xl border border-creamDark overflow-hidden">
+<button class="faq-btn w-full flex justify-between items-center p-5 text-right font-bold text-emeraldDeep hover:bg-creamBg/50 transition">
+<span>كيف يتم الدفع؟ وهل يوجد تحويل بنكي؟</span>
+<i class="fas fa-chevron-down text-goldMuted transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+لا يوجد تحويل بنكي أو دفع إلكتروني مسبق. الدفع يكون كاش فقط ويسلّم للمندوب عند الوصول لموقعك.
+</div>
+</div>
+
+<!-- سؤال 3 -->
+<div class="faq-item bg-white rounded-2xl border border-creamDark overflow-hidden">
+<button class="faq-btn w-full flex justify-between items-center p-5 text-right font-bold text-emeraldDeep hover:bg-creamBg/50 transition">
+<span>هل السعر يشمل التوصيل والأدوات؟</span>
+<i class="fas fa-chevron-down text-goldMuted transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+نعم، السعر شامل التوصيل والمشوار والأدوات الكاملة بالإضافة إلى شورط ومنشفة استخدام مرة واحدة.
+</div>
+</div>
+
+<!-- سؤال 4 -->
+<div class="faq-item bg-white rounded-2xl border border-creamDark overflow-hidden">
+<button class="faq-btn w-full flex justify-between items-center p-5 text-right font-bold text-emeraldDeep hover:bg-creamBg/50 transition">
+<span>هل يمكنني مشاهدة صور المختصات قبل الحجز؟</span>
+<i class="fas fa-chevron-down text-goldMuted transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+نعتذر، لا يوجد صور للمختصات حفاظاً على خصوصيتهن واحتراماً لسياسة مركز 4S.
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8. تذييل الصفحة (Footer) -->
+<footer class="bg-emeraldDeep text-white pt-16 pb-10 border-t-4 border-goldMuted">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<div class="w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-goldMuted mb-6 shadow-lg bg-emeraldSoft">
+<img src="aa8dd2ef-b24b-4e10-9d4c-00ad9109ed00.jpg"
+     alt="شعار مركز 4S"
+     onerror="this.src='https://placehold.co/160x160/0b2e26/dfc182?text=4S'"
+     class="w-full h-full object-cover">
+</div>
+<h2 class="text-2xl sm:text-3xl font-bold text-goldLight mb-3">
+نحن 4S نتمنى لك رحلة ممتعة معنا
+</h2>
+<p class="text-gray-300 text-sm sm:text-base mb-8">
+ابدأ رحلتك معنا الآن واستمتع بأرقى خدمات المساج المنزلي والفندقي في جدة.
+</p>
+
+<!-- أزرار التواصل المباشر: واتساب + اتصال + بريد إلكتروني -->
+<div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mb-10">
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-goldMuted hover:bg-goldLight text-emeraldDeep font-bold px-7 py-3.5 rounded-2xl transition shadow-lg">
+<i class="fab fa-whatsapp text-2xl"></i>
+<span>مراسلة عبر واتساب</span>
+</a>
+
+<a href="tel:+966573302257"
+class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emeraldSoft hover:bg-emeraldSoft/80 border border-goldMuted/40 text-goldLight font-bold px-7 py-3.5 rounded-2xl transition shadow-md">
+<i class="fas fa-phone-alt text-lg"></i>
+<span dir="ltr">+966 57 330 2257</span>
+</a>
+
+<button type="button"
+        data-open-inquiry
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emeraldSoft hover:bg-emeraldSoft/80 border border-goldMuted/40 text-white font-semibold px-7 py-3.5 rounded-2xl transition shadow-md">
+<i class="fas fa-paper-plane text-goldLight text-lg"></i>
+<span>نموذج مراسلة بريدية</span>
+</button>
+
+<a href="mailto:fwrsyzwn800@gmail.com"
+class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emeraldSoft/70 hover:bg-emeraldSoft border border-white/15 text-gray-200 font-semibold px-6 py-3.5 rounded-2xl transition shadow-md">
+<i class="fas fa-envelope text-goldLight text-lg"></i>
+<span dir="ltr">fwrsyzwn800@gmail.com</span>
+</a>
+</div>
+
+<!-- أيقونات منصات التواصل الاجتماعي -->
+<div class="flex items-center justify-center gap-4 mb-12">
+<a href="https://www.facebook.com/share/1CWTG1swie/?mibextid=wwXIfr"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="فيسبوك"
+class="w-12 h-12 rounded-2xl bg-emeraldSoft border border-goldMuted/30 text-goldLight hover:bg-goldMuted hover:text-emeraldDeep flex items-center justify-center text-xl transition transform hover:-translate-y-1 shadow-md">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a href="https://www.instagram.com/swan.62468501?cnvx=MXRwbnI5dGtudXdyaw%3D%3D&utm_source=qr"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="إنستغرام"
+class="w-12 h-12 rounded-2xl bg-emeraldSoft border border-goldMuted/30 text-goldLight hover:bg-goldMuted hover:text-emeraldDeep flex items-center justify-center text-xl transition transform hover:-translate-y-1 shadow-md">
+<i class="fab fa-instagram"></i>
+</a>
+<a href="https://www.tiktok.com/@user2009066820217?_r=1&_t=ZS-9COkePmxh1Y"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="تيك توك"
+class="w-12 h-12 rounded-2xl bg-emeraldSoft border border-goldMuted/30 text-goldLight hover:bg-goldMuted hover:text-emeraldDeep flex items-center justify-center text-xl transition transform hover:-translate-y-1 shadow-md">
+<i class="fab fa-tiktok"></i>
+</a>
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="واتساب"
+class="w-12 h-12 rounded-2xl bg-emeraldSoft border border-goldMuted/30 text-goldLight hover:bg-goldMuted hover:text-emeraldDeep flex items-center justify-center text-xl transition transform hover:-translate-y-1 shadow-md">
+<i class="fab fa-whatsapp"></i>
+</a>
+<a href="mailto:fwrsyzwn800@gmail.com"
+aria-label="البريد الإلكتروني"
+class="w-12 h-12 rounded-2xl bg-emeraldSoft border border-goldMuted/30 text-goldLight hover:bg-goldMuted hover:text-emeraldDeep flex items-center justify-center text-xl transition transform hover:-translate-y-1 shadow-md">
+<i class="fas fa-envelope"></i>
+</a>
+</div>
+
+<div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400 gap-4">
+<p>©️ 2026 مركز 4S لخدمات المساج المنزلي والفندقي - جدة. جميع الحقوق محفوظة.</p>
+<div class="flex gap-5">
+<a href="#services" class="hover:text-goldLight transition">الخدمات</a>
+<a href="#gallery" class="hover:text-goldLight transition">المعرض</a>
+<a href="#policies" class="hover:text-goldLight transition">السياسات</a>
+<a href="#faq" class="hover:text-goldLight transition">الأسئلة الشائعة</a>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- نافذة معاينة الصور (Lightbox Modal) -->
+<div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+<div class="relative max-w-2xl w-full bg-emeraldDeep border border-goldMuted/50 rounded-3xl overflow-hidden shadow-2xl">
+<button id="lightbox-close" type="button" aria-label="إغلاق المعاينة" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-black/60 text-goldLight hover:bg-goldMuted hover:text-emeraldDeep flex items-center justify-center transition">
+<i class="fas fa-times text-lg"></i>
+</button>
+<div class="max-h-[75vh] overflow-hidden flex items-center justify-center bg-black">
+<img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain">
+</div>
+<div id="lightbox-caption" class="p-4 text-center text-sm font-bold text-goldLight border-t border-goldMuted/20"></div>
+</div>
+</div>
+
+<!-- نافذة المراسلة البريدية والحجز السريع (Email Inquiry Modal) -->
+<div id="inquiry-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="نموذج المراسلة البريدية">
+<div class="relative max-w-lg w-full bg-creamBg text-gray-800 rounded-3xl border border-goldMuted/50 shadow-2xl overflow-hidden">
+<div class="bg-emeraldDeep text-white px-6 py-5 flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold text-goldLight">مراسلة بريدية / حجز سريع</h3>
+<p class="text-xs text-gray-300 mt-0.5" dir="ltr">fwrsyzwn800@gmail.com</p>
+</div>
+<button id="inquiry-close" type="button" aria-label="إغلاق النافذة" class="w-9 h-9 rounded-full bg-emeraldSoft text-goldLight hover:bg-goldMuted hover:text-emeraldDeep flex items-center justify-center transition">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<form id="inquiry-form" class="p-6 space-y-4">
+<div>
+<label class="block text-xs font-bold text-emeraldDeep mb-1">الاسم</label>
+<input id="inq-name" type="text" required placeholder="اكتب اسمك الكريم" class="w-full rounded-xl border border-creamDark bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-goldMuted">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold text-emeraldDeep mb-1">نوع الجلسة</label>
+<select id="inq-service" class="w-full rounded-xl border border-creamDark bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-goldMuted">
+<option value="جلسة مساج (أخصائية مصرية)">أخصائية مصرية</option>
+<option value="جلسة مساج (أخصائية سورية)">أخصائية سورية</option>
+<option value="المساج العلاجي (دكتورة علاج طبيعي)">المساج العلاجي</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold text-emeraldDeep mb-1">الحي / الفندق في جدة</label>
+<input id="inq-location" type="text" placeholder="مثال: حي الشاطئ أو فندق..." class="w-full rounded-xl border border-creamDark bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-goldMuted">
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-emeraldDeep mb-1">ملاحظاتك</label>
+<textarea id="inq-notes" rows="3" placeholder="الوقت المفضل أو أي استفسار..." class="w-full rounded-xl border border-creamDark bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-goldMuted"></textarea>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 pt-2">
+<button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldSoft text-goldLight font-bold py-3 rounded-xl transition">
+<i class="fas fa-envelope"></i>
+<span>فتح البريد الإلكتروني (mailto)</span>
+</button>
+<a href="mailto:fwrsyzwn800@gmail.com" class="inline-flex items-center justify-center gap-2 bg-white border border-creamDark hover:border-goldMuted text-emeraldDeep font-semibold px-4 py-3 rounded-xl text-sm transition">
+<span>رابط مباشر</span>
+</a>
+</div>
+</form>
+</div>
+</div>
+
+<!-- 9. زر واتساب عائم (Floating Button) أسفل يسار الشاشة -->
+<a href="https://wa.me/message/C3M3XL7Y66XOA1"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="تواصل عبر واتساب"
+class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl whatsapp-pulse transition transform hover:scale-110">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- سكريبت التفاعل (القائمة للجوال + الأسئلة الشائعة + المعاينة + المراسلة البريدية) -->
+<script>
+// فتح وإغلاق قائمة الجوال
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+mobileMenuBtn.addEventListener('click', () => {
+mobileMenu.classList.toggle('hidden');
+});
+
+mobileLinks.forEach(link => {
+link.addEventListener('click', () => {
+mobileMenu.classList.add('hidden');
+});
+});
+
+// فتح وإغلاق الأسئلة الشائعة (Accordion)
+const faqBtns = document.querySelectorAll('.faq-btn');
+
+faqBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+const item = btn.closest('.faq-item');
+const content = item.querySelector('.faq-content');
+const icon = btn.querySelector('i');
+
+document.querySelectorAll('.faq-item').forEach(otherItem => {
+if (otherItem !== item) {
+otherItem.querySelector('.faq-content').classList.add('hidden');
+otherItem.querySelector('.faq-btn i').classList.remove('rotate-180');
+}
+});
+
+content.classList.toggle('hidden');
+icon.classList.toggle('rotate-180');
+});
+});
+
+// معاينة الصور (Lightbox)
+const lightboxModal = document.getElementById('lightbox-modal');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+
+document.querySelectorAll('[data-lightbox]').forEach(trigger => {
+trigger.addEventListener('click', () => {
+lightboxImg.src = trigger.getAttribute('data-lightbox');
+lightboxImg.alt = trigger.getAttribute('data-caption') || 'معاينة الصورة';
+lightboxCaption.textContent = trigger.getAttribute('data-caption') || '';
+lightboxModal.classList.remove('hidden');
+lightboxModal.classList.add('flex');
+});
+});
+
+function closeLightbox() {
+lightboxModal.classList.add('hidden');
+lightboxModal.classList.remove('flex');
+lightboxImg.src = '';
+}
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxModal.addEventListener('click', (e) => {
+if (e.target === lightboxModal) closeLightbox();
+});
+
+// نافذة المراسلة البريدية (Email Inquiry Modal + mailto fallback)
+const inquiryModal = document.getElementById('inquiry-modal');
+const inquiryClose = document.getElementById('inquiry-close');
+const inquiryForm = document.getElementById('inquiry-form');
+
+document.querySelectorAll('[data-open-inquiry]').forEach(btn => {
+btn.addEventListener('click', () => {
+mobileMenu.classList.add('hidden');
+inquiryModal.classList.remove('hidden');
+inquiryModal.classList.add('flex');
+});
+});
+
+function closeInquiry() {
+inquiryModal.classList.add('hidden');
+inquiryModal.classList.remove('flex');
+}
+
+inquiryClose.addEventListener('click', closeInquiry);
+inquiryModal.addEventListener('click', (e) => {
+if (e.target === inquiryModal) closeInquiry();
+});
+
+inquiryForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const name = document.getElementById('inq-name').value.trim();
+const service = document.getElementById('inq-service').value;
+const location = document.getElementById('inq-location').value.trim();
+const notes = document.getElementById('inq-notes').value.trim();
+
+const subject = encodeURIComponent(`طلب حجز / استفسار 4S - ${service}`);
+const body = encodeURIComponent(
+`الاسم: ${name}\nنوع الجلسة: ${service}\nالموقع في جدة: ${location || 'غير محدد'}\nملاحظات: ${notes || 'لا يوجد'}`
+);
+window.location.href = `mailto:fwrsyzwn800@gmail.com?subject=${subject}&body=${body}`;
+});
+
+// إغلاق النوافذ بمفتاح Escape
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') {
+closeLightbox();
+closeInquiry();
+}
+});
+</script>
+</body>
+</html>
